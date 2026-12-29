@@ -1,6 +1,6 @@
 # Personal Blog — خطة المشروع وسجل التنفيذ
 
-آخر مراجعة **28 ديسمبر 2026** · Implementation · M01 — Project Setup
+آخر مراجعة **29 ديسمبر 2026** · Implementation · M01 — Project Setup
 
 **اكتمل 3 من 82 مهمة (3.66%)، و3 من 6 في مرحلة الإعداد.** نكمل من **TASK-004 — Configure Git repository**.
 
@@ -9,19 +9,15 @@
 | 001 · إنشاء المشروع | مكتملة | Laravel 12.77.0 يعمل على Apache |
 | 002 · إعداد البيئة | مكتملة | إعدادات التطوير والاختبارات منفصلة |
 | 003 · قاعدة البيانات | مكتملة | 3/3 migrations و9 جداول في personal_blog |
-| 004 · Git وGitHub | بدأت | راجعنا قواعد التجاهل. لم نهيّئ المستودع المحلي بعد |
+| 004 · Git وGitHub | قيد التنفيذ | master مرفوع وdevelop محلي بانتظار الرفع |
 | 005 · الواجهة | لم تبدأ | تثبيت مكتبات npm |
 | 006 · التحقق النهائي | لم تبدأ | مراجعة الإعداد بالكامل بعد البناء |
 
 ## نقطة الاستكمال
 
-خالد كان هيعمل مستودع GitHub باسم `personal-blog` ويرجع بالرابط. لم يصل الرابط بعد. المشروع موجود بالفعل داخل `/opt/lampp/htdocs/personal-blog`. نكمل من نفس المجلد دون إعادة إنشاء Laravel أو قاعدة البيانات.
+المستودع [personal-blog](https://github.com/khaledBadawyy/personal-blog). الفرع المستقر `master` وفرع التجميع `develop`. نكمل من مجلد المشروع الحالي.
 
-1. تأكد من حالة Git وهوية صاحب الـ commits. لو المجلد ما زال بدون مستودع، نفّذ `git init -b main`.
-2. راجع `git status --short` والملفات قبل أول commit. ضمّن الخطة و`.env.example` و`composer.lock`، واستبعد الأسرار وقواعد SQLite والمكتبات المولّدة.
-3. اجمع إعدادات المهام 001–004 في أول commit مقترح بعنوان `chore: initialize Laravel 12 project and configure local environment`، ثم أنشئ فرع `develop` من `main`.
-4. عند استلام الرابط، راجع حالة المستودع البعيد قبل الربط والرفع. لا يوجد رفع موثّق حتى الآن.
-5. بعد إغلاق 004 نبدأ TASK-005 لتثبيت مكتبات الواجهة.
+في TASK-005 نبدأ فرع `feature/project-setup` من `develop`، ثم نثبّت مكتبات الواجهة باستخدام `npm install` ونختبر البناء باستخدام `npm run build`. نراجع `package-lock.json` قبل تسجيله.
 
 طريقة العمل المتفق عليها إن خالد ينفّذ بإيده خطوة بخطوة، والشرح بالمصري مع المصطلحات الإنجليزية. نراجع النتيجة قبل الانتقال للمهمة التالية، وننفّذ عنه لما يطلب.
 
@@ -351,7 +347,7 @@ PROJECT_PLAN.md
 
 تحقق من شروط القبول والصلاحيات والتحقق من المدخلات والاختبارات ذات الصلة. راجع التغييرات ونظافة الكود وأي أخطاء معروفة. سجّل commit مناسبًا. اجمع المهام السابقة لإعداد Git في أول commit عند 004. راجع الاختبارات كاملة وPint والتثبيت النظيف قبل الإصدار.
 
-تدفق Git المقترح: `main` ثم `develop` ثم `feature/{project-setup,authentication,database,layouts,categories-crud,tags-crud,articles-crud,public-website}`. استخدم Conventional Commits مثل `chore: initialize Laravel project` و`feat: implement author authentication` و`fix: clean up replaced images` و`test: cover article creation` و`docs: update installation instructions`.
+تدفق Git المعتمد: `master` ثم `develop` ثم `feature/{project-setup,authentication,database,layouts,categories-crud,tags-crud,articles-crud,public-website}`. استخدم Conventional Commits مثل `chore: initialize Laravel project` و`feat: implement author authentication` و`fix: clean up replaced images` و`test: cover article creation` و`docs: update installation instructions`.
 
 ارفع التغييرات دوريًا إلى GitHub بعد كل دفعة متحققة عند تحديد المستودع والفرع. لا ترفع `.env` أو أسرار الحساب أو `vendor` أو `node_modules` أو الصور المرفوعة. احتفظ بـ `composer.lock`. وثّق متطلبات التشغيل والإعداد والبناء والترحيل وحساب الكاتب والاختبارات في README. عند التسليم جهز PR يلخص الميزات والاختبارات والقيود.
 
@@ -391,3 +387,9 @@ PROJECT_PLAN.md
 
 - راجعنا `.gitignore` واختبرنا تجاهل `.env` ونسخ البيئة المحلية وقواعد SQLite وملفاتها الجانبية مع السماح بتتبّع `.env.example`.
 - أكد `git status` أن مجلد المشروع لم يُهيّأ كمستودع بعد. لا يوجد فرع محلي أو commit حالي. الخطوة التالية تهيئة Git ومراجعة الملفات، ثم ربط GitHub بعد استلام الرابط.
+
+### 2026-12-29 | TASK-004 — بانتظار الرفع
+
+- رفع خالد أول commit ‏`11fd1b7` على `master`. راجعنا تطابقه مع GitHub ووجود `.env.example` و`composer.lock` واستبعاد `.env` ومجلدات المكتبات.
+- اعتمدنا `master` بدل `main`، وأنشأنا `develop` منه وتحققنا من تطابق الفرعين قبل تحديث الخطة. المتبقي رفع develop والتحقق من تطابقه مع origin/develop.
+- الرفع يتطلب مصادقة GitHub بصلاحية الكتابة. بعد التحقق نغلق 004 ونبدأ TASK-005.
