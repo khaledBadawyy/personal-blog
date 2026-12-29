@@ -2,14 +2,14 @@
 
 آخر مراجعة **29 ديسمبر 2026** · Implementation · M01 — Project Setup
 
-**اكتمل 3 من 82 مهمة (3.66%)، و3 من 6 في مرحلة الإعداد.** نكمل من **TASK-004 — Configure Git repository**.
+**اكتمل 4 من 82 مهمة (4.88%)، و4 من 6 في مرحلة الإعداد.** نكمل من **TASK-005 — Install frontend dependencies**.
 
 | المهمة | الحالة | آخر نتيجة |
 |---|---|---|
 | 001 · إنشاء المشروع | مكتملة | Laravel 12.77.0 يعمل على Apache |
 | 002 · إعداد البيئة | مكتملة | إعدادات التطوير والاختبارات منفصلة |
 | 003 · قاعدة البيانات | مكتملة | 3/3 migrations و9 جداول في personal_blog |
-| 004 · Git وGitHub | قيد التنفيذ | master مرفوع وdevelop محلي بانتظار الرفع |
+| 004 · Git وGitHub | مكتملة | تم رفع `master` و`develop` والتحقق من التتبّع |
 | 005 · الواجهة | لم تبدأ | تثبيت مكتبات npm |
 | 006 · التحقق النهائي | لم تبدأ | مراجعة الإعداد بالكامل بعد البناء |
 
@@ -206,7 +206,7 @@ PROJECT_PLAN.md
 - [x] TASK-001 — Initialize Laravel project
 - [x] TASK-002 — Configure environment
 - [x] TASK-003 — Configure MariaDB database
-- [ ] TASK-004 — Configure Git repository
+- [x] TASK-004 — Configure Git repository
 - [ ] TASK-005 — Install frontend dependencies
 - [ ] TASK-006 — Verify application setup
 
@@ -388,8 +388,8 @@ PROJECT_PLAN.md
 - راجعنا `.gitignore` واختبرنا تجاهل `.env` ونسخ البيئة المحلية وقواعد SQLite وملفاتها الجانبية مع السماح بتتبّع `.env.example`.
 - أكد `git status` أن مجلد المشروع لم يُهيّأ كمستودع بعد. لا يوجد فرع محلي أو commit حالي. الخطوة التالية تهيئة Git ومراجعة الملفات، ثم ربط GitHub بعد استلام الرابط.
 
-### 2026-12-29 | TASK-004 — بانتظار الرفع
+### 2026-12-29 | TASK-004 — مكتملة
 
 - رفع خالد أول commit ‏`11fd1b7` على `master`. راجعنا تطابقه مع GitHub ووجود `.env.example` و`composer.lock` واستبعاد `.env` ومجلدات المكتبات.
-- اعتمدنا `master` بدل `main`، وأنشأنا `develop` منه وتحققنا من تطابق الفرعين قبل تحديث الخطة. المتبقي رفع develop والتحقق من تطابقه مع origin/develop.
-- الرفع يتطلب مصادقة GitHub بصلاحية الكتابة. بعد التحقق نغلق 004 ونبدأ TASK-005.
+- اعتمدنا `master` بدل `main`، وأنشأنا `develop` منه وتحققنا من تطابق الفرعين قبل تحديث الخطة.
+- رفع خالد `develop`. تحققنا من تطابق آخر commit محلي مع GitHub عند `6e02796` ومن تتبّع `origin/develop` ونظافة ملفات العمل قبل تحديث السجل. التالي TASK-005.
