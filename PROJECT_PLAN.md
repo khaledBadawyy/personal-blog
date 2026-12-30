@@ -1,8 +1,8 @@
 # Personal Blog — خطة المشروع وسجل التنفيذ
 
-آخر مراجعة **29 ديسمبر 2026** · Implementation · M01 — Project Setup
+آخر مراجعة **30 ديسمبر 2026** · Implementation · M01 — Project Setup
 
-**اكتمل 4 من 82 مهمة (4.88%)، و4 من 6 في مرحلة الإعداد.** نكمل من **TASK-005 — Install frontend dependencies**.
+**اكتمل 5 من 82 مهمة (6.10%)، و5 من 6 في مرحلة الإعداد.** نكمل من **TASK-006 — Verify application setup**.
 
 | المهمة | الحالة | آخر نتيجة |
 |---|---|---|
@@ -10,14 +10,14 @@
 | 002 · إعداد البيئة | مكتملة | إعدادات التطوير والاختبارات منفصلة |
 | 003 · قاعدة البيانات | مكتملة | 3/3 migrations و9 جداول في personal_blog |
 | 004 · Git وGitHub | مكتملة | تم رفع `master` و`develop` والتحقق من التتبّع |
-| 005 · الواجهة | لم تبدأ | تثبيت مكتبات npm |
+| 005 · الواجهة | مكتملة | نجح البناء وتحقّقنا من ملفات الواجهة على Apache |
 | 006 · التحقق النهائي | لم تبدأ | مراجعة الإعداد بالكامل بعد البناء |
 
 ## نقطة الاستكمال
 
 المستودع [personal-blog](https://github.com/khaledBadawyy/personal-blog). الفرع المستقر `master` وفرع التجميع `develop`. نكمل من مجلد المشروع الحالي.
 
-في TASK-005 نبدأ فرع `feature/project-setup` من `develop`، ثم نثبّت مكتبات الواجهة باستخدام `npm install` ونختبر البناء باستخدام `npm run build`. نراجع `package-lock.json` قبل تسجيله.
+في TASK-006 نراجع إعداد التطبيق بالكامل على فرع `feature/project-setup`، بما فيه الاتصال بقاعدة البيانات والاختبارات وبناء الواجهة.
 
 طريقة العمل المتفق عليها إن خالد ينفّذ بإيده خطوة بخطوة، والشرح بالمصري مع المصطلحات الإنجليزية. نراجع النتيجة قبل الانتقال للمهمة التالية، وننفّذ عنه لما يطلب.
 
@@ -207,7 +207,7 @@ PROJECT_PLAN.md
 - [x] TASK-002 — Configure environment
 - [x] TASK-003 — Configure MariaDB database
 - [x] TASK-004 — Configure Git repository
-- [ ] TASK-005 — Install frontend dependencies
+- [x] TASK-005 — Install frontend dependencies
 - [ ] TASK-006 — Verify application setup
 
 ### M02 — Authentication
@@ -393,3 +393,9 @@ PROJECT_PLAN.md
 - رفع خالد أول commit ‏`11fd1b7` على `master`. راجعنا تطابقه مع GitHub ووجود `.env.example` و`composer.lock` واستبعاد `.env` ومجلدات المكتبات.
 - اعتمدنا `master` بدل `main`، وأنشأنا `develop` منه وتحققنا من تطابق الفرعين قبل تحديث الخطة.
 - رفع خالد `develop`. تحققنا من تطابق آخر commit محلي مع GitHub عند `6e02796` ومن تتبّع `origin/develop` ونظافة ملفات العمل قبل تحديث السجل. التالي TASK-005.
+
+### 2026-12-30 | TASK-005 — مكتملة
+
+- الفرع `feature/project-setup` من `develop`. راجعنا `package-lock.json` مع Node 24.22.1 وnpm 11.19.1. نجح تشغيل Vite 7.3.8 وTailwind CSS 4.3.5 في التطوير، ولم يرصد `npm audit` ثغرات معروفة.
+- نجح `npm run build`. استجاب Apache برمز 200 للصفحة وملفّي CSS وJavaScript تحت `/personal-blog/public/`. طابقنا محتوى الملفين مع ناتج البناء المحدد في manifest. نجح اختبارا Laravel (2/2).
+- ملفات البناء والمكتبات مستبعدة من Git. التغييرات محلية ولم يُرفع فرع الميزة. التالي TASK-006.
